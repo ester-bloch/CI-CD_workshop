@@ -1,0 +1,20 @@
+name: fist_pipeline
+
+on: 
+  push:
+    branches: [main]
+
+jobs:
+  hello:
+     runs-on: ubuntu-latest
+     steps:
+        - name: Say Hello
+          run: echo "HEllo worls from Github Action! the commit is ${{github.sha}}"
+        - name : show the files 1 
+          run: ls -la
+        - name: get the code
+          uses: actions/checkout@v7 
+        - name : show the files 2
+          run: ls -la
+    
+    
